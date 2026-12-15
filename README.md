@@ -42,7 +42,7 @@ python -m tools.predict --checkpoint "$CKPT" \
   --steps 4 --seed 0 --output runs/example.json
 ```
 
-The JSON contains `action` with shape **[2, 12]**, `steps` and `seed`. To try your own images, keep the same external camera, crop and orientation across the pair. Omit `--state` for a zero state. Use `--device cpu` to force FP32. Supported CUDA devices use BF16.
+The JSON contains `action` with shape **[2, 12]**, `steps` and `seed`. To try your own images, keep the same external camera, crop and orientation across the pair. Omit `--state` for a zero state. Use `--device cpu` to force FP32. Supported CUDA devices use BF16. You can also [try two frames from the pouring video](docs/guide.md#use-a-real-recording).
 
 ## Checkpoints
 

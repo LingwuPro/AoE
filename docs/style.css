@@ -142,3 +142,7 @@ footer{border-top:1px solid var(--rule);padding:28px 0 40px;color:var(--soft);fo
 @media(min-width:1100px){h1{font-size:clamp(42px,3.72vw,50px)}h1 em{display:block}}
 @media(min-width:800px) and (max-width:1120px){.hero{gap:10px}.authors{font-size:17px}}
 @media(max-width:370px){.wrap{width:91vw}nav{gap:7px}nav a{font-size:13px}.links .button{padding-inline:8px}}
+@media(min-width:801px) and (max-width:1000px){
+ .links{gap:8px}.links .button{padding:9px 11px}.cite-link{margin-left:2px}
+ .chart .switch{display:grid;grid-template-columns:1fr 1fr}
+}

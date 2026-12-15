@@ -28,6 +28,38 @@ print(action[0, 0])
 
 The two-frame sampler reuses visual features across flow steps. Keep the seed, batch layout, number of steps, first frame and state identical for comparisons. For direct NumPy inputs, see [predict_pairs](../canonical_action/predict.py).
 
+## Use a real recording
+
+This example uses the included pouring video and the 16 fps release. Run the commands at the repository root with FFmpeg on your PATH. The video has no synchronized pose log, so we omit the state. This exercises the interface on real images. It does not evaluate pose accuracy.
+
+```bash
+python -m tools.download AoE-16fps
+mkdir -p runs/pour
+ffmpeg -loglevel error -y -ss 8 -i docs/media/pour.mp4 -frames:v 1 -q:v 2 runs/pour/start.jpg
+ffmpeg -loglevel error -y -ss 22 -i docs/media/pour.mp4 -frames:v 1 -q:v 2 runs/pour/future.jpg
+python -m tools.predict --checkpoint checkpoints/AoE-16fps/aoe_teacher_final.pt \
+  --start runs/pour/start.jpg --future runs/pour/future.jpg \
+  --device cpu --steps 4 --seed 0 --output runs/pour/prediction.json
+```
+
+To compare the NumPy and command-line interfaces, run this with the same frames.
+
+```python
+import json
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+from canonical_action.predict import load_model, predict_pairs
+
+root = Path("runs/pour")
+frames = np.stack([np.asarray(Image.open(root / f"{name}.jpg").convert("RGB")) for name in ("start", "future")])
+teacher, _ = load_model("checkpoints/AoE-16fps/aoe_teacher_final.pt", "cpu")
+pred = predict_pairs(teacher, frames, [(0, 1)], np.zeros((1, 9)), arm_slot=0, seed=0, steps=4)
+reference = json.loads((root / "prediction.json").read_text())["action"][0]
+np.testing.assert_allclose(pred[0], reference, atol=1e-5)
+```
+
 ## Build a pair manifest
 
 Use a JSON object per line. Run `python -m tools.example` to see valid records in `data/example/pairs.jsonl`. Keep all pairs from an episode in one split. For cross-task transfer, separate tasks first.
