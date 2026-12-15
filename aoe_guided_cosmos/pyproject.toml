@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aoe-guided-cosmos"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "aoe-idm>=0.1",
+    "av",
+    "attrs",
+    "decord",
+    "diffusers>=0.36.0",
+    "bddl==1.0.1",
+    "future==0.18.2",
+    "gym==0.25.2",
+    "easydict",
+    "matplotlib",
+    "mujoco==2.3.7",
+    "numpy",
+    "pillow",
+    "pyarrow",
+    "pyyaml",
+    "robosuite==1.4.0",
+    "scipy",
+    "termcolor",
+    "torch",
+    "torchvision",
+    "transformers>=4.57.3",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.pyright]
+include = ["src", "tools", "tests", "configs"]
+exclude = ["vendor", ".venv", "work_dirs", "checkpoints"]
+useLibraryCodeForTypes = false
+reportMissingImports = false
+reportUnknownMemberType = false
+reportUnknownVariableType = false
+reportUnknownArgumentType = false
+reportAny = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["..", "src"]

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AoE · What Limits Cross-Task Generalization in World Action Models?</title>
+<meta name="description" content="Compare recorded and generated robot futures with a frozen inverse dynamics model. Explore AoE, VITA, the experiments, five real robot clips and three public checkpoints.">
+<meta name="theme-color" content="#fafaf5">
+<meta property="og:title" content="What Limits Cross-Task Generalization in World Action Models?">
+<meta property="og:description" content="Align Once, Evaluate Everywhere · A shared test for the actions behind predicted videos.">
+<meta property="og:image" content="https://lingwupro.github.io/AoE/media/illustration.svg">
+<meta property="og:url" content="https://lingwupro.github.io/AoE/">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#overview" data-zh="跳转至正文">Skip to content</a>
+<header><div class="wrap mast">
+  <a class="logo" href="#top" aria-label="AoE"><img src="mark.svg" width="40" height="40" alt="">AoE</a>
+  <nav aria-label="Sections">
+    <a href="#overview" data-zh="研究问题">Overview</a><a href="#method" data-zh="方法">Method</a><a href="#results" data-zh="实验结果">Results</a><a href="#demos" data-zh="真机演示">Demos</a><a href="#models" data-zh="权重">Checkpoints</a>
+  </nav>
+  <button class="language" id="lang" type="button" lang="zh-CN">中文</button>
+</div></header>
+<main>
+<div class="wrap hero">
+  <div class="title">
+    <div class="eyebrow"><i></i>Align Once, Evaluate Everywhere</div>
+    <h1 data-zh="世界动作模型的跨任务泛化，究竟受限于什么？">What Limits <span class="unbroken">Cross-Task</span> Generalization in <em>World Action Models?</em></h1>
+    <p class="authors"><span>Chen Zhao<sup>1,2,3*</sup></span> <span>Zipeng Ye<sup>3*</sup></span> <span>Yihan Lin<sup>1,2</sup></span> <span>Yuchen Xie<sup>3</sup></span> <span>Jing Zhang<sup>1,2†</sup></span></p>
+    <div class="affiliations">
+      <div><sup>1</sup> <span data-zh="中国人民大学">Renmin University of China</span>　<sup>3</sup> <span data-zh="美团">Meituan</span></div>
+      <div><sup>2</sup> <span data-zh="数据工程与知识工程教育部重点实验室">Key Laboratory of Data Engineering and Knowledge Engineering, MOE</span></div>
+      <div class="roles" data-zh="* 共同第一作者　 † 通讯作者">* Equal contribution　 † Corresponding author</div>
+    </div>
+    <div class="links">
+      <a class="button primary" href="https://arxiv.org/abs/2610.16641"><svg viewBox="0 0 24 24"><path d="M5 3H14L19 8V21H5Z M13 3V9H19 M9 13H15 M9 17H13"/></svg><span data-zh="论文">Paper</span></a>
+      <a class="button" href="https://github.com/LingwuPro/AoE"><svg viewBox="0 0 24 24"><path d="M7.5 6 2 12l5.5 6m9-12 5.5 6-5.5 6M14 4l-4 16"/></svg><span data-zh="代码">Code</span></a>
+      <a class="button" href="#models"><svg viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg><span data-zh="模型权重">Models</span></a>
+      <a href="#cite" class="cite-link" data-zh="引用 ↘">Cite ↘</a>
+    </div>
+  </div>
+  <img class="illustration" src="media/illustration.svg" alt="Illustration of a robot arm moving a tangerine toward a porcelain bowl." fetchpriority="high">
+</div>
+
+<section class="wash" id="overview"><div class="wrap experiment">
+  <div>
+    <div class="label"><span>01</span><b data-zh="研究问题">The question</b></div>
+    <h2 data-zh="视频里的动作，机器人能做出来吗？">Could a robot act on the video it imagines?</h2>
+    <p data-zh="想象一下，夹爪伸向一只杯子。哪怕视频里的桌面、光影和杯子都很逼真，手指的位置稍有偏差，夹爪就可能落空。">Picture a gripper reaching for a cup. The table, lighting and cup can all look convincing in a predicted video. A small error in where the fingers close can still spoil the grasp.</p>
+    <p data-zh="我们固定起始画面、动作恢复模型和执行流程，只换掉未来画面的来源。AoE 从真实录像或生成视频中恢复动作，再由模拟器执行，观察任务能否完成。">We keep the starting view, action recovery model and execution procedure fixed. Only the future frames change. AoE reads the motion from either a recording or a model prediction, and a simulator tests whether that motion completes the task.</p>
+  </div>
+  <figure class="chart">
+    <figcaption><h3 data-zh="恢复动作后的任务成功率">Execution success</h3><span data-zh="仿真 · %" class="unit">Simulation · %</span></figcaption>
+    <div class="switch" id="benchmark" role="group" aria-label="Benchmark">
+      <button aria-pressed="true">LIBERO</button><button aria-pressed="false">LIBERO-Plus</button><button aria-pressed="false">RoboTwin Easy</button><button aria-pressed="false">RoboTwin Hard</button>
+    </div>
+    <div id="bars" aria-live="polite"></div>
+    <p class="note" id="scope"></p>
+    <a class="source" href="https://arxiv.org/pdf/2610.16641#page=7" data-zh="论文表 1–4 ↗">Tables 1–4 in the paper ↗</a>
+    <noscript>LIBERO average success with recorded frames is 57.0%. With VITA, WAN2.2 improves from 0.3% to 47.0% and Cosmos from 0.4% to 51.7%.</noscript>
+  </figure>
+</div></section>
+
+<section class="wrap section" id="method">
+  <div class="label"><span>02</span><b data-zh="方法">Method</b></div>
+  <h2 data-zh="从两帧画面中读出动作">Reading an action from two frames</h2>
+  <div class="columns">
+    <p data-zh="AoE 是一个相机空间逆动力学模型，在 9,637 小时的交互数据上预训练。它看一张当前画面和一张未来画面，对每只手臂预测夹爪起点、终点、深度变化、旋转和开合状态，共 12 个数值。">AoE is an inverse dynamics model pretrained on 9,637 hours of interaction data. Given a current and a future frame, it describes each arm with 12 values covering the gripper’s start and end positions in the image, change in depth, relative rotation and grip.</p>
+    <p data-zh="把动作表示在图像里，可以让不同机器人共享同一套投影坐标。结合起始位姿与相机标定，就能将预测还原为三维目标。对比不同来源的未来画面时，AoE 参数保持冻结。">The image gives different robots a common coordinate system for their projected motion. The starting pose and camera calibration then let us reconstruct a 3D target. We freeze AoE so that every source of future frames is evaluated by the same model.</p>
+  </div>
+  <figure class="attention">
+    <div class="figurebar">
+      <h3 data-zh="AoE 在关注哪里？">Where does AoE look?</h3>
+      <div id="dataset" class="switch" role="group" aria-label="Attention examples"><button aria-pressed="true">LIBERO</button><button aria-pressed="false">RoboTwin 2.0</button><button aria-pressed="false">DROID</button><button aria-pressed="false">AgiBot</button></div>
+    </div>
+    <a href="media/libero.jpg" id="mapLink"><img id="map" loading="lazy" width="1276" height="254" src="media/libero.jpg" alt="Five LIBERO attention maps"></a>
+    <figcaption class="note"><em id="view"></em> <span data-zh="暖色表示注意力较高。观察夹爪指尖和正被操作的物体附近的亮区。">Warmer colors indicate stronger attention. Look for the bright areas around the fingertips and the objects they touch.</span> <a href="https://arxiv.org/pdf/2610.16641#page=14" data-zh="图 5 ↗">Figure 5 ↗</a></figcaption>
+  </figure>
+  <div class="vita">
+    <h3 data-zh="把动作误差用于训练">Teaching a world model with action errors</h3>
+    <div>
+      <p data-zh="我们把这套测试变成了训练信号。VITA 让同一个冻结的 AoE 分别读取录像和预测视频，对比两者给出的动作，并用示范动作约束预测结果。夹爪附近的像素会获得更高的权重。">We turn this test into a training signal called vision-to-action loss, or <strong>VITA</strong>. The same frozen AoE reads the recorded and predicted futures. VITA compares their action predictions, checks the generated branch against the demonstrated motion, and gives extra weight to pixels around the gripper.</p>
+      <p data-zh="梯度穿过 AoE 回到视频模型。对于自带动作头的策略，训练后仍由原来的动作头控制机器人。">Gradients flow through AoE to the video model. For policies with their own action heads, those heads still control the robot at deployment.</p>
+      <div class="textlinks"><a href="media/method.png" data-zh="方法全图 ↗">Method diagram ↗</a><a href="media/trajectory.png" data-zh="轨迹对比 ↗">Trajectory examples ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="wash" id="results"><div class="wrap section">
+  <div class="label"><span>03</span><b data-zh="实验结果">Results</b></div>
+  <h2 data-zh="换到新环境，策略本身表现如何？">How do policies transfer to new environments?</h2>
+  <p class="lead" data-zh="这里直接测试策略原有的动作头。LIBERO 上训练的策略在 LIBERO-Plus 上评测，RoboTwin 则从干净环境迁移到干净和随机化环境。下表每组数值从左到右分别是基线与加入 VITA 后的成功率。">Here the policy’s own action head drives the robot. We train on LIBERO and test on LIBERO-Plus. In RoboTwin, we train on clean scenes and test on both clean and randomized scenes. Each pair shows success before and after VITA supervision.</p>
+  <div class="native">
+    <table>
+      <thead><tr><th scope="col" data-zh="策略">Policy</th><th scope="col">LIBERO-Plus</th><th scope="col">RoboTwin Easy</th><th scope="col">RoboTwin Hard</th><th scope="col" data-zh="RoboTwin 均值">RoboTwin mean</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">FastWAM</th><td>51.5 → <strong>55.9</strong></td><td>69.5 → <strong>73.8</strong></td><td>9.3 → <strong>17.5</strong></td><td>39.4 → <strong>45.7</strong></td></tr>
+        <tr><th scope="row">LingBot-VA</th><td>35.1 → <strong>47.2</strong></td><td>74.3 → <strong>82.5</strong></td><td>19.2 → <strong>31.6</strong></td><td>46.8 → <strong>57.1</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><span data-zh="仿真成功率（%）。RoboTwin 取 Easy 和 Hard 的算术平均。各项扰动下的效果有差异，例如 FastWAM 在 LIBERO-Plus 噪声项从 37.7% 降至 27.4%。">Simulation success (%). RoboTwin averages Easy and Hard equally. Gains vary by perturbation. For example, FastWAM drops from 37.7% to 27.4% under LIBERO-Plus noise.</span> <a href="https://arxiv.org/pdf/2610.16641#page=8" data-zh="表 6 ↗">Table 6 ↗</a></p>
+</div></section>
+
+<section class="wrap section" id="demos">
+  <div class="label"><span>04</span><b data-zh="真机演示">Real robot</b></div>
+  <h2 data-zh="桌面操作实录">At the worktable</h2>
+  <p class="lead" data-zh="五段原速录像展示了四类桌面任务。选取一段，观察夹爪接触物体前后的姿态变化。每个结果标签只对应当前这次尝试。">Five recordings show four tabletop tasks at their original speed. Pick a clip and watch how the gripper approaches, touches and releases each object. Each outcome refers to the individual attempt shown.</p>
+  <div class="gallery">
+   <figure>
+    <video id="viewer" src="media/pour.mp4" poster="media/pour.jpg" controls playsinline preload="none" muted aria-label="Pouring water"></video>
+    <figcaption id="caption" class="note" aria-live="polite"></figcaption>
+   </figure>
+   <div class="playlist" id="clips" role="group" aria-label="Recordings"></div>
+  </div>
+</section>
+<section class="wash" id="models"><div class="wrap section">
+  <div class="label"><span>05</span><b data-zh="开放资源">Resources</b></div>
+  <h2 data-zh="选择 AoE 权重">Choose an AoE checkpoint</h2>
+  <p class="lead" data-zh="三个版本共享同一个两帧推理接口。按数据的时间采样方式选择权重，或从基础模型开始微调。每份权重约 2.29 GB。">All three releases take the same two-frame input. Choose the sampling schedule that matches your data, or start with the base model for fine-tuning. Each checkpoint is about 2.29 GB.</p>
+  <div class="downloads">
+    <a href="https://www.modelscope.cn/models/LingwuPro/AoE-Base"><strong>AoE-Base</strong><span data-zh="通用模型，适合两帧推理和微调初始化。">General action recovery and fine-tuning initialization.</span><b>ModelScope ↗</b></a>
+    <a href="https://www.modelscope.cn/models/LingwuPro/AoE-16fps"><strong>AoE-16fps</strong><span data-zh="按每秒 16 帧采样，附置信度表。">Video resampled to 16 frames per second. Includes calibration.</span><b>ModelScope ↗</b></a>
+    <a href="https://www.modelscope.cn/models/LingwuPro/AoE-Native"><strong>AoE-Native</strong><span data-zh="使用数据原生时间轴，附置信度表。">Frame pairs on the original timeline. Includes calibration.</span><b>ModelScope ↗</b></a>
+  </div>
+  <div class="textlinks"><a href="https://github.com/LingwuPro/AoE#quick-start" data-zh="安装与推理示例 ↗">Installation and inference ↗</a><a href="https://github.com/LingwuPro/AoE/blob/main/README.zh-CN.md">中文使用指南 ↗</a></div>
+</div></section>
+<section class="wrap section citation" id="cite">
+  <div class="figurebar"><h2 data-zh="引用">Citation</h2><button class="button" id="copy" data-zh="复制 BibTeX">Copy BibTeX</button></div>
+  <pre><code id="bib">@article{zhao2026aoe,
+  title   = {What Limits Cross-Task Generalization in World Action Models?},
+  author  = {Zhao, Chen and Ye, Zipeng and Lin, Yihan and Xie, Yuchen and Zhang, Jing},
+  journal = {arXiv preprint arXiv:2610.16641},
+  year    = {2026}
+}</code></pre>
+</section>
+</main>
+<footer class="wrap"><span>AoE　·　2026</span><a href="#top" data-zh="回到顶部 ↑">Back to top ↑</a></footer>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "method": "median_projected_ee_delta",
+  "stride": 5,
+  "max_episodes": 20,
+  "tasks": {
+    "datasets_calvin__calvin_ABC_D": {
+      "px_per_m": 233.26929978181255,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 207,
+      "transform": "extrinsics",
+      "p10": 142.30124175029158,
+      "p90": 283.86184963082184
+    },
+    "datasets_calvin__calvin_D_D": {
+      "px_per_m": 236.76189884216117,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 234,
+      "transform": "extrinsics",
+      "p10": 154.09941964924892,
+      "p90": 288.4682564512957
+    }
+  },
+  "skipped": {}
+}

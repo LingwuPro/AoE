@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aoe-guided-cosmos3-droid"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "aoe-idm>=0.1",
+    "torch>=2.6", "torchvision", "diffusers==0.42.1", "accelerate>=1.2",
+    "transformers>=4.57.3,<5", "safetensors", "huggingface-hub>=0.27", "sentencepiece",
+    "numpy", "scipy", "pillow", "decord", "av", "imageio[ffmpeg]"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["..", "src"]

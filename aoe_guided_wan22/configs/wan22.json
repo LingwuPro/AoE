@@ -1,0 +1,19 @@
+{
+  "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+  "height": 480,
+  "width": 832,
+  "frames": 81,
+  "steps": 10000,
+  "warmup": 1000,
+  "learning_rate": 0.00002,
+  "batch_size": 2,
+  "accumulation": 1,
+  "pair_chunk": 8,
+  "lambda_match": 1,
+  "lambda_gt": 1,
+  "lambda_roi": 0.1,
+  "seed": 0,
+  "save_every": 1000,
+  "inference_steps": 50,
+  "guidance_scale": 5
+}

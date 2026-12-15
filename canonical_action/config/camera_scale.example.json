@@ -1,0 +1,20 @@
+{
+  "default": {
+    "px_per_m": 800,
+    "camera": "observation.images.head",
+    "note": "Fallback only. Replace with measured px_per_m for each dataset/task/camera."
+  },
+  "embodiments": {
+    "AgibotWorld-Beta-all-aligned": {
+      "px_per_m": 800,
+      "camera": "observation.images.head"
+    }
+  },
+  "tasks": {
+    "AgibotWorld-Beta-all-aligned__327_pickup_items_in_supermarket": {
+      "box_px": 96,
+      "ref_m": 0.08,
+      "camera": "observation.images.head"
+    }
+  }
+}

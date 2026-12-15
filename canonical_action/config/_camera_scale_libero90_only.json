@@ -1,0 +1,819 @@
+{
+  "version": "1.0",
+  "method": "median_projected_ee_delta",
+  "stride": 5,
+  "max_episodes": 20,
+  "tasks": {
+    "datasets_libero_90__KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet": {
+      "px_per_m": 1495.9710235521277,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 130,
+      "transform": "inverse_extrinsics",
+      "p10": 792.768804899053,
+      "p90": 5174.1102261479045
+    },
+    "datasets_libero_90__KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet_and_put_the_black_bowl_on_top_of_it": {
+      "px_per_m": 1861.7631531933537,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 703,
+      "transform": "inverse_extrinsics",
+      "p10": 825.81559506575,
+      "p90": 4963.532266813836
+    },
+    "datasets_libero_90__KITCHEN_SCENE10_put_the_black_bowl_in_the_top_drawer_of_the_cabinet": {
+      "px_per_m": 659.1448173647416,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 476,
+      "transform": "extrinsics",
+      "p10": 383.7989187539262,
+      "p90": 1059.390782929641
+    },
+    "datasets_libero_90__KITCHEN_SCENE10_put_the_butter_at_the_back_in_the_top_drawer_of_the_cabinet_and_close_it": {
+      "px_per_m": 2425.4313219335536,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 274,
+      "transform": "inverse_extrinsics",
+      "p10": 851.4200986454026,
+      "p90": 7088.731964434739
+    },
+    "datasets_libero_90__KITCHEN_SCENE10_put_the_butter_at_the_front_in_the_top_drawer_of_the_cabinet_and_close_it": {
+      "px_per_m": 2570.744871295,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 276,
+      "transform": "inverse_extrinsics",
+      "p10": 908.3077568729436,
+      "p90": 7049.5889037520865
+    },
+    "datasets_libero_90__KITCHEN_SCENE10_put_the_chocolate_pudding_in_the_top_drawer_of_the_cabinet_and_close_it": {
+      "px_per_m": 2390.606137858298,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 472,
+      "transform": "inverse_extrinsics",
+      "p10": 858.9916038093953,
+      "p90": 6273.309069984964
+    },
+    "datasets_libero_90__KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet": {
+      "px_per_m": 1173.6893605592134,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 543,
+      "transform": "inverse_extrinsics",
+      "p10": 482.7297881595102,
+      "p90": 10504.624799105424
+    },
+    "datasets_libero_90__KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet": {
+      "px_per_m": 1574.359184689087,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 359,
+      "transform": "inverse_extrinsics",
+      "p10": 141.04929568200515,
+      "p90": 6972.789043871566
+    },
+    "datasets_libero_90__KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it": {
+      "px_per_m": 2360.359305375434,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 568,
+      "transform": "inverse_extrinsics",
+      "p10": 222.9711963042915,
+      "p90": 8077.876950429673
+    },
+    "datasets_libero_90__KITCHEN_SCENE1_put_the_black_bowl_on_the_plate": {
+      "px_per_m": 2263.063346271523,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 221,
+      "transform": "inverse_extrinsics",
+      "p10": 645.1881573778659,
+      "p90": 10904.069559821783
+    },
+    "datasets_libero_90__KITCHEN_SCENE1_put_the_black_bowl_on_top_of_the_cabinet": {
+      "px_per_m": 2020.3281775591515,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 458,
+      "transform": "inverse_extrinsics",
+      "p10": 1097.7087079676128,
+      "p90": 6221.801866813884
+    },
+    "datasets_libero_90__KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet": {
+      "px_per_m": 589.1564433552467,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 277,
+      "transform": "extrinsics",
+      "p10": 408.64112367944614,
+      "p90": 747.6617841298507
+    },
+    "datasets_libero_90__KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate": {
+      "px_per_m": 1811.9667724173087,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 386,
+      "transform": "inverse_extrinsics",
+      "p10": 1021.2621616562216,
+      "p90": 6921.39215410521
+    },
+    "datasets_libero_90__KITCHEN_SCENE2_put_the_black_bowl_at_the_front_on_the_plate": {
+      "px_per_m": 751.1868938970889,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 546,
+      "transform": "extrinsics",
+      "p10": 357.9555875909323,
+      "p90": 1001.227299061098
+    },
+    "datasets_libero_90__KITCHEN_SCENE2_put_the_middle_black_bowl_on_the_plate": {
+      "px_per_m": 1653.4014506740596,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 104,
+      "transform": "inverse_extrinsics",
+      "p10": 909.9008592259198,
+      "p90": 3952.7951802503576
+    },
+    "datasets_libero_90__KITCHEN_SCENE2_put_the_middle_black_bowl_on_top_of_the_cabinet": {
+      "px_per_m": 704.8553014257689,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 537,
+      "transform": "extrinsics",
+      "p10": 444.007057389079,
+      "p90": 968.6435306750844
+    },
+    "datasets_libero_90__KITCHEN_SCENE2_stack_the_black_bowl_at_the_front_on_the_black_bowl_in_the_middle": {
+      "px_per_m": 697.9070614802101,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 500,
+      "transform": "extrinsics",
+      "p10": 260.93219149229816,
+      "p90": 978.1934155474321
+    },
+    "datasets_libero_90__KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl": {
+      "px_per_m": 592.0514786126462,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 460,
+      "transform": "extrinsics",
+      "p10": 324.3847716452407,
+      "p90": 753.0439309439143
+    },
+    "datasets_libero_90__KITCHEN_SCENE3_put_the_frying_pan_on_the_stove": {
+      "px_per_m": 1824.2431785717997,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 506,
+      "transform": "inverse_extrinsics",
+      "p10": 952.5342963574822,
+      "p90": 10156.614209371448
+    },
+    "datasets_libero_90__KITCHEN_SCENE3_put_the_moka_pot_on_the_stove": {
+      "px_per_m": 2804.8708549845105,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 441,
+      "transform": "inverse_extrinsics",
+      "p10": 1283.180906724996,
+      "p90": 9112.5893116553
+    },
+    "datasets_libero_90__KITCHEN_SCENE3_turn_on_the_stove": {
+      "px_per_m": 488.829015435111,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 355,
+      "transform": "extrinsics",
+      "p10": 319.01683615324356,
+      "p90": 627.8364498511521
+    },
+    "datasets_libero_90__KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it": {
+      "px_per_m": 1285.6793289050015,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 413,
+      "transform": "inverse_extrinsics",
+      "p10": 934.8270819150388,
+      "p90": 4490.632316224738
+    },
+    "datasets_libero_90__KITCHEN_SCENE4_close_the_bottom_drawer_of_the_cabinet": {
+      "px_per_m": 3773.2394009848063,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 337,
+      "transform": "inverse_extrinsics",
+      "p10": 2121.2636675128115,
+      "p90": 14647.864186435336
+    },
+    "datasets_libero_90__KITCHEN_SCENE4_close_the_bottom_drawer_of_the_cabinet_and_open_the_top_drawer": {
+      "px_per_m": 5227.231909695676,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 390,
+      "transform": "inverse_extrinsics",
+      "p10": 2524.1759496352265,
+      "p90": 14349.853755016211
+    },
+    "datasets_libero_90__KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet": {
+      "px_per_m": 1974.0938252739375,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 434,
+      "transform": "inverse_extrinsics",
+      "p10": 1020.425971499974,
+      "p90": 10883.167003878134
+    },
+    "datasets_libero_90__KITCHEN_SCENE4_put_the_black_bowl_on_top_of_the_cabinet": {
+      "px_per_m": 1630.2090894567623,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 370,
+      "transform": "inverse_extrinsics",
+      "p10": 936.4694067500906,
+      "p90": 8822.252295360273
+    },
+    "datasets_libero_90__KITCHEN_SCENE4_put_the_wine_bottle_in_the_bottom_drawer_of_the_cabinet": {
+      "px_per_m": 548.7630550994023,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 494,
+      "transform": "extrinsics",
+      "p10": 171.24694568604252,
+      "p90": 910.9553350414694
+    },
+    "datasets_libero_90__KITCHEN_SCENE4_put_the_wine_bottle_on_the_wine_rack": {
+      "px_per_m": 680.2544955533663,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 944,
+      "transform": "extrinsics",
+      "p10": 328.3866377246596,
+      "p90": 1035.5454684616998
+    },
+    "datasets_libero_90__KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet": {
+      "px_per_m": 3674.371414108279,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 224,
+      "transform": "inverse_extrinsics",
+      "p10": 1788.484444969888,
+      "p90": 23241.61877628297
+    },
+    "datasets_libero_90__KITCHEN_SCENE5_put_the_black_bowl_in_the_top_drawer_of_the_cabinet": {
+      "px_per_m": 1688.6312520733923,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 304,
+      "transform": "inverse_extrinsics",
+      "p10": 1102.4606541944759,
+      "p90": 6877.0081365474325
+    },
+    "datasets_libero_90__KITCHEN_SCENE5_put_the_black_bowl_on_the_plate": {
+      "px_per_m": 1072.1445994448572,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 502,
+      "transform": "inverse_extrinsics",
+      "p10": 582.7865257771485,
+      "p90": 3480.8398588590267
+    },
+    "datasets_libero_90__KITCHEN_SCENE5_put_the_black_bowl_on_top_of_the_cabinet": {
+      "px_per_m": 1728.3161913184258,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 346,
+      "transform": "inverse_extrinsics",
+      "p10": 1128.070757585786,
+      "p90": 7322.718766868777
+    },
+    "datasets_libero_90__KITCHEN_SCENE5_put_the_ketchup_in_the_top_drawer_of_the_cabinet": {
+      "px_per_m": 2461.183981065852,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 492,
+      "transform": "inverse_extrinsics",
+      "p10": 1348.3823987221167,
+      "p90": 11493.248791781567
+    },
+    "datasets_libero_90__KITCHEN_SCENE6_close_the_microwave": {
+      "px_per_m": 2097.6860518168924,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 692,
+      "transform": "inverse_extrinsics",
+      "p10": 969.7131844321815,
+      "p90": 7441.2088364514075
+    },
+    "datasets_libero_90__KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug": {
+      "px_per_m": 2142.6700357184263,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 400,
+      "transform": "inverse_extrinsics",
+      "p10": 635.1151110125529,
+      "p90": 6948.19683636428
+    },
+    "datasets_libero_90__KITCHEN_SCENE7_open_the_microwave": {
+      "px_per_m": 4494.681826931377,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 413,
+      "transform": "inverse_extrinsics",
+      "p10": 2069.840967508975,
+      "p90": 18837.911841918263
+    },
+    "datasets_libero_90__KITCHEN_SCENE7_put_the_white_bowl_on_the_plate": {
+      "px_per_m": 2211.292772424984,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 631,
+      "transform": "inverse_extrinsics",
+      "p10": 1272.5395079283085,
+      "p90": 8243.882078351573
+    },
+    "datasets_libero_90__KITCHEN_SCENE7_put_the_white_bowl_to_the_right_of_the_plate": {
+      "px_per_m": 768.0903814710852,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 510,
+      "transform": "extrinsics",
+      "p10": 578.5978703774105,
+      "p90": 1140.1426800440731
+    },
+    "datasets_libero_90__KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove": {
+      "px_per_m": 1236.1127759811136,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 223,
+      "transform": "inverse_extrinsics",
+      "p10": 614.0213872149172,
+      "p90": 13466.925237746842
+    },
+    "datasets_libero_90__KITCHEN_SCENE8_turn_off_the_stove": {
+      "px_per_m": 434.1277067574051,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 639,
+      "transform": "extrinsics",
+      "p10": 219.5848036375649,
+      "p90": 724.6663017365569
+    },
+    "datasets_libero_90__KITCHEN_SCENE9_put_the_frying_pan_on_the_cabinet_shelf": {
+      "px_per_m": 6170.213461492285,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 227,
+      "transform": "inverse_extrinsics",
+      "p10": 1031.6951242050623,
+      "p90": 32649.63518592392
+    },
+    "datasets_libero_90__KITCHEN_SCENE9_put_the_frying_pan_on_top_of_the_cabinet": {
+      "px_per_m": 767.697539835846,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 716,
+      "transform": "extrinsics",
+      "p10": 359.1349385633096,
+      "p90": 1119.3430106658366
+    },
+    "datasets_libero_90__KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf": {
+      "px_per_m": 5341.819678540796,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 230,
+      "transform": "inverse_extrinsics",
+      "p10": 1139.6285570339194,
+      "p90": 30342.130819207483
+    },
+    "datasets_libero_90__KITCHEN_SCENE9_put_the_white_bowl_on_top_of_the_cabinet": {
+      "px_per_m": 627.1791567528177,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 596,
+      "transform": "extrinsics",
+      "p10": 419.4912591179294,
+      "p90": 943.9465223319805
+    },
+    "datasets_libero_90__KITCHEN_SCENE9_turn_on_the_stove": {
+      "px_per_m": 478.5584931865126,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 453,
+      "transform": "extrinsics",
+      "p10": 289.3160024116386,
+      "p90": 719.3164064774796
+    },
+    "datasets_libero_90__KITCHEN_SCENE9_turn_on_the_stove_and_put_the_frying_pan_on_it": {
+      "px_per_m": 528.723026853624,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 1049,
+      "transform": "extrinsics",
+      "p10": 276.031597396597,
+      "p90": 813.1646709087554
+    },
+    "datasets_libero_90__LIVING_ROOM_SCENE1_pick_up_the_alphabet_soup_and_put_it_in_the_basket": {
+      "px_per_m": 398.99827916821545,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 550,
+      "transform": "extrinsics",
+      "p10": 221.7052931569868,
+      "p90": 460.03814910699793
+    },
+    "datasets_libero_90__LIVING_ROOM_SCENE1_pick_up_the_cream_cheese_box_and_put_it_in_the_basket": {
+      "px_per_m": 376.1816251668732,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 574,
+      "transform": "extrinsics",
+      "p10": 283.4317835786095,
+      "p90": 441.7174619999509
+    },
+    "datasets_libero_90__LIVING_ROOM_SCENE1_pick_up_the_ketchup_and_put_it_in_the_basket": {
+      "px_per_m": 348.4080268822231,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 696,
+      "transform": "extrinsics",
+      "p10": 209.43576643702653,
+      "p90": 441.8146831927986
+    },
+    "datasets_libero_90__LIVING_ROOM_SCENE1_pick_up_the_tomato_sauce_and_put_it_in_the_basket": {
+      "px_per_m": 409.39669339611123,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 632,
+      "transform": "extrinsics",
+      "p10": 267.9314933702713,
+      "p90": 473.5585516926605
+    },
+    "datasets_libero_90__LIVING_ROOM_SCENE2_pick_up_the_alphabet_soup_and_put_it_in_the_basket": {
+      "px_per_m": 385.9922064103191,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 549,
+      "transform": "extrinsics",
+      "p10": 285.9075755071651,
+      "p90": 432.9871650798096
+    },
+    "datasets_libero_90__LIVING_ROOM_SCENE2_pick_up_the_butter_and_put_it_in_the_basket": {
+      "px_per_m": 386.3632181627572,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 525,
+      "transform": "extrinsics",
+      "p10": 140.75603689213534,
+      "p90": 456.69444149901676
+    },
+    "datasets_libero_90__LIVING_ROOM_SCENE2_pick_up_the_milk_and_put_it_in_the_basket": {
+      "px_per_m": 425.16407073467497,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 462,
+      "transform": "extrinsics",
+      "p10": 283.1325907955638,
+      "p90": 478.5240020861443
+    },
+    "datasets_libero_90__LIVING_ROOM_SCENE2_pick_up_the_orange_juice_and_put_it_in_the_basket": {
+      "px_per_m": 899.1758409630366,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 650,
+      "transform": "inverse_extrinsics",
+      "p10": 202.11790204941082,
+      "p90": 5507.671667454291
+    },
+    "datasets_libero_90__LIVING_ROOM_SCENE2_pick_up_the_tomato_sauce_and_put_it_in_the_basket": {
+      "px_per_m": 393.2092110776678,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 403,
+      "transform": "extrinsics",
+      "p10": 297.2280880398212,
+      "p90": 448.1459993557335
+    },
+    "datasets_libero_90__LIVING_ROOM_SCENE3_pick_up_the_alphabet_soup_and_put_it_in_the_tray": {
+      "px_per_m": 378.64691871370167,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 490,
+      "transform": "extrinsics",
+      "p10": 282.00128819272607,
+      "p90": 417.8826712529534
+    },
+    "datasets_libero_90__LIVING_ROOM_SCENE3_pick_up_the_butter_and_put_it_in_the_tray": {
+      "px_per_m": 396.3105311057584,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 399,
+      "transform": "extrinsics",
+      "p10": 234.4063202268481,
+      "p90": 450.099346828122
+    },
+    "datasets_libero_90__LIVING_ROOM_SCENE3_pick_up_the_cream_cheese_and_put_it_in_the_tray": {
+      "px_per_m": 411.8526313360394,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 607,
+      "transform": "extrinsics",
+      "p10": 302.91876552663797,
+      "p90": 473.5308269754162
+    },
+    "datasets_libero_90__LIVING_ROOM_SCENE3_pick_up_the_ketchup_and_put_it_in_the_tray": {
+      "px_per_m": 328.304546263882,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 625,
+      "transform": "extrinsics",
+      "p10": 198.51734968890688,
+      "p90": 418.0592765345738
+    },
+    "datasets_libero_90__LIVING_ROOM_SCENE3_pick_up_the_tomato_sauce_and_put_it_in_the_tray": {
+      "px_per_m": 369.9298797002807,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 432,
+      "transform": "extrinsics",
+      "p10": 262.8195069950721,
+      "p90": 427.17646812913
+    },
+    "datasets_libero_90__LIVING_ROOM_SCENE4_pick_up_the_black_bowl_on_the_left_and_put_it_in_the_tray": {
+      "px_per_m": 367.16325166439645,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 481,
+      "transform": "extrinsics",
+      "p10": 271.4024055482831,
+      "p90": 401.59802324290735
+    },
+    "datasets_libero_90__LIVING_ROOM_SCENE4_pick_up_the_chocolate_pudding_and_put_it_in_the_tray": {
+      "px_per_m": 414.95523485497876,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 603,
+      "transform": "extrinsics",
+      "p10": 319.4767563015088,
+      "p90": 469.9378709936131
+    },
+    "datasets_libero_90__LIVING_ROOM_SCENE4_pick_up_the_salad_dressing_and_put_it_in_the_tray": {
+      "px_per_m": 306.73664898916263,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 446,
+      "transform": "extrinsics",
+      "p10": 186.66068104064306,
+      "p90": 393.24257452894835
+    },
+    "datasets_libero_90__LIVING_ROOM_SCENE4_stack_the_left_bowl_on_the_right_bowl_and_place_them_in_the_tray": {
+      "px_per_m": 356.7723463523699,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 880,
+      "transform": "extrinsics",
+      "p10": 250.77328634852384,
+      "p90": 394.1454258121425
+    },
+    "datasets_libero_90__LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray": {
+      "px_per_m": 342.8934225588441,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 917,
+      "transform": "extrinsics",
+      "p10": 197.91383759481394,
+      "p90": 397.8422644410884
+    },
+    "datasets_libero_90__LIVING_ROOM_SCENE5_put_the_red_mug_on_the_left_plate": {
+      "px_per_m": 547.2437415147556,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 580,
+      "transform": "inverse_extrinsics",
+      "p10": 235.87507639882395,
+      "p90": 1405.1759275073223
+    },
+    "datasets_libero_90__LIVING_ROOM_SCENE5_put_the_red_mug_on_the_right_plate": {
+      "px_per_m": 333.97112418361195,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 571,
+      "transform": "extrinsics",
+      "p10": 189.60077350893266,
+      "p90": 425.79853161209115
+    },
+    "datasets_libero_90__LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate": {
+      "px_per_m": 354.97712951879475,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 406,
+      "transform": "extrinsics",
+      "p10": 235.74489007256943,
+      "p90": 408.57468241369514
+    },
+    "datasets_libero_90__LIVING_ROOM_SCENE5_put_the_yellow_and_white_mug_on_the_right_plate": {
+      "px_per_m": 377.07260329854284,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 413,
+      "transform": "extrinsics",
+      "p10": 297.6602976269429,
+      "p90": 415.73902011933484
+    },
+    "datasets_libero_90__LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_left_of_the_plate": {
+      "px_per_m": 359.28987837042814,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 450,
+      "transform": "extrinsics",
+      "p10": 276.3716604007889,
+      "p90": 441.8157620180167
+    },
+    "datasets_libero_90__LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_right_of_the_plate": {
+      "px_per_m": 352.19061075067384,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 356,
+      "transform": "extrinsics",
+      "p10": 178.33216777124295,
+      "p90": 432.2576560117935
+    },
+    "datasets_libero_90__LIVING_ROOM_SCENE6_put_the_red_mug_on_the_plate": {
+      "px_per_m": 269.93195316035354,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 539,
+      "transform": "extrinsics",
+      "p10": 86.76964385567987,
+      "p90": 455.2230215342311
+    },
+    "datasets_libero_90__LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate": {
+      "px_per_m": 336.66340232993207,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 610,
+      "transform": "extrinsics",
+      "p10": 201.63664665468465,
+      "p90": 449.40824157710256
+    },
+    "datasets_libero_90__STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy": {
+      "px_per_m": 561.6813900335969,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 685,
+      "transform": "extrinsics",
+      "p10": 357.18051139793204,
+      "p90": 711.0449417852637
+    },
+    "datasets_libero_90__STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy": {
+      "px_per_m": 557.3606106302313,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 635,
+      "transform": "extrinsics",
+      "p10": 350.8393184071723,
+      "p90": 721.2559838025113
+    },
+    "datasets_libero_90__STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_right_compartment_of_the_caddy": {
+      "px_per_m": 551.7054454368005,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 612,
+      "transform": "extrinsics",
+      "p10": 308.99956000332935,
+      "p90": 723.5595176924221
+    },
+    "datasets_libero_90__STUDY_SCENE1_pick_up_the_yellow_and_white_mug_and_place_it_to_the_right_of_the_caddy": {
+      "px_per_m": 558.7697211727641,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 501,
+      "transform": "extrinsics",
+      "p10": 220.70722131920297,
+      "p90": 765.663731440099
+    },
+    "datasets_libero_90__STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy": {
+      "px_per_m": 577.4457831943906,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 584,
+      "transform": "extrinsics",
+      "p10": 226.23276234212588,
+      "p90": 718.4664218753057
+    },
+    "datasets_libero_90__STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy": {
+      "px_per_m": 541.687528060439,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 595,
+      "transform": "extrinsics",
+      "p10": 211.33211627583955,
+      "p90": 698.1246296021156
+    },
+    "datasets_libero_90__STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy": {
+      "px_per_m": 579.2181400672761,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 474,
+      "transform": "extrinsics",
+      "p10": 228.87977792616456,
+      "p90": 704.9452437982146
+    },
+    "datasets_libero_90__STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_right_compartment_of_the_caddy": {
+      "px_per_m": 537.5160440295009,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 555,
+      "transform": "extrinsics",
+      "p10": 180.3493801539011,
+      "p90": 688.25479692434
+    },
+    "datasets_libero_90__STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy": {
+      "px_per_m": 512.4966467332632,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 671,
+      "transform": "extrinsics",
+      "p10": 267.9933621643096,
+      "p90": 678.8307665289451
+    },
+    "datasets_libero_90__STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy": {
+      "px_per_m": 488.4888555020727,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 571,
+      "transform": "extrinsics",
+      "p10": 259.5413145260919,
+      "p90": 670.2926013314233
+    },
+    "datasets_libero_90__STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_right_compartment_of_the_caddy": {
+      "px_per_m": 536.005013842916,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 542,
+      "transform": "extrinsics",
+      "p10": 305.67106347034814,
+      "p90": 703.0674111921877
+    },
+    "datasets_libero_90__STUDY_SCENE3_pick_up_the_red_mug_and_place_it_to_the_right_of_the_caddy": {
+      "px_per_m": 459.6967890763174,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 449,
+      "transform": "extrinsics",
+      "p10": 254.07773667496346,
+      "p90": 834.2977541421998
+    },
+    "datasets_libero_90__STUDY_SCENE3_pick_up_the_white_mug_and_place_it_to_the_right_of_the_caddy": {
+      "px_per_m": 483.3597416367346,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 398,
+      "transform": "extrinsics",
+      "p10": 202.91651147381197,
+      "p90": 637.9318137157767
+    },
+    "datasets_libero_90__STUDY_SCENE4_pick_up_the_book_in_the_middle_and_place_it_on_the_cabinet_shelf": {
+      "px_per_m": 607.2956579324492,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 616,
+      "transform": "extrinsics",
+      "p10": 330.5796812787864,
+      "p90": 818.7942099863712
+    },
+    "datasets_libero_90__STUDY_SCENE4_pick_up_the_book_on_the_left_and_place_it_on_top_of_the_shelf": {
+      "px_per_m": 539.5814231763349,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 665,
+      "transform": "extrinsics",
+      "p10": 407.76887479556507,
+      "p90": 686.5871526041094
+    },
+    "datasets_libero_90__STUDY_SCENE4_pick_up_the_book_on_the_right_and_place_it_on_the_cabinet_shelf": {
+      "px_per_m": 549.7871392138395,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 397,
+      "transform": "extrinsics",
+      "p10": 214.68602776453758,
+      "p90": 691.9286128021895
+    },
+    "datasets_libero_90__STUDY_SCENE4_pick_up_the_book_on_the_right_and_place_it_under_the_cabinet_shelf": {
+      "px_per_m": 518.4560457382399,
+      "camera": "observation.images.cam_high_rgb",
+      "calibration_camera": "cam_high_rgb",
+      "n_valid": 452,
+      "transform": "extrinsics",
+      "p10": 188.12446626289682,
+      "p90": 663.0045043991597
+    }
+  },
+  "skipped": {}
+}

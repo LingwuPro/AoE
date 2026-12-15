@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aoe-guided-fastwam"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "aoe-idm>=0.1",
+    "accelerate>=1.2",
+    "av>=14",
+    "boto3",
+    "datasets>=3.6,<5",
+    "deepspeed>=0.16",
+    "einops",
+    "ftfy",
+    "gitpython",
+    "hydra-core==1.3.2",
+    "imageio[ffmpeg]",
+    "jsonlines",
+    "modelscope",
+    "omegaconf==2.3.0",
+    "pandas",
+    "pyarrow",
+    "pyyaml",
+    "rich",
+    "scikit-image",
+    "scipy",
+    "sentencepiece",
+    "termcolor",
+    "torchvision>=0.22,<0.24",
+    "wandb",
+    "zstandard",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.pyright]
+pythonVersion = "3.10"
+extraPaths = ["vendor/src", "src"]
+reportMissingImports = "warning"
+reportMissingTypeStubs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["..", "src", "vendor", "vendor/src"]

@@ -1,0 +1,35 @@
+{
+  "_comment": "Source configuration template for canonical_action.data.data_config. Replace roots with local directories.",
+  "unit_px": 80,
+  "norm_dir": "canonical_action/out/norm_px_80_simmix",
+  "camera_scale_json": "canonical_action/config/camera_scale_simmix.json",
+  "train_sources": [
+    {"name": "DROID-all-aligned",     "root": "/path/to",     "weight": 1.0, "batch_ratio": 0.1},
+    {"name": "AgibotWorld-Beta-all",  "root": "/path/to",  "weight": 1.0, "batch_ratio": 1.0},
+    {"name": "LET-all-aligned",       "root": "/path/to",       "weight": 1.0, "batch_ratio": 0.1},
+    {"name": "xingzhi0630",           "root": "canonical_action/out/buydata2aligned/xingzhi0630",       "weight": 1.0, "batch_ratio": 0.06},
+    {"name": "xingzhi",               "root": "/path/to", "weight": 1.0, "batch_ratio": 0.1},
+    {"name": "datasets_libero_90",    "root": "canonical_action/out/sim2aligned/datasets_libero_90",    "weight": 1.0, "batch_ratio": 0.0005},
+    {"name": "datasets_libero",       "root": "canonical_action/out/sim2aligned/datasets_libero",       "weight": 1.0, "batch_ratio": 0.0002},
+    {"name": "datasets_robotwin",     "root": "canonical_action/out/sim2aligned/datasets_robotwin",     "weight": 1.0, "batch_ratio": 0.0005},
+    {"name": "datasets_groot_live",   "root": "canonical_action/out/sim2aligned/datasets_groot_live",   "weight": 1.0, "batch_ratio": 0.0002},
+    {"name": "datasets_calvin",       "root": "canonical_action/out/sim2aligned/datasets_calvin",       "weight": 1.0, "batch_ratio": 0.0008},
+    {"name": "datasets_bodeng_xinghai", "root": "canonical_action/out/buydata2aligned/datasets_bodeng_xinghai", "weight": 1.0, "batch_ratio": 0.7},
+    {"name": "songling",              "root": "canonical_action/out/buydata2aligned/songling",              "weight": 1.0, "batch_ratio": 0.4},
+    {"name": "egodex_part1",          "root": "canonical_action/out/egodex2aligned/egodex_part1",           "weight": 1.0, "batch_ratio": 0.12},
+    {"name": "egodex_part2",          "root": "canonical_action/out/egodex2aligned/egodex_part2",           "weight": 1.0, "batch_ratio": 0.12},
+    {"name": "egodex_part3",          "root": "canonical_action/out/egodex2aligned/egodex_part3",           "weight": 1.0, "batch_ratio": 0.12},
+    {"name": "egodex_part4",          "root": "canonical_action/out/egodex2aligned/egodex_part4",           "weight": 1.0, "batch_ratio": 0.12},
+    {"name": "egodex_part5",          "root": "canonical_action/out/egodex2aligned/egodex_part5",           "weight": 1.0, "batch_ratio": 0.12},
+    {"name": "a1_franka",             "root": "canonical_action/out/interndata_a1_2aligned/a1_franka",      "weight": 1.0, "batch_ratio": 0.1},
+    {"name": "a1_lift2",              "root": "canonical_action/out/interndata_a1_2aligned/a1_lift2",       "weight": 1.0, "batch_ratio": 0.1},
+    {"name": "a1_split_aloha",        "root": "canonical_action/out/interndata_a1_2aligned/a1_split_aloha", "weight": 1.0, "batch_ratio": 0.1},
+    {"name": "a1_genie1",             "root": "canonical_action/out/interndata_a1_2aligned/a1_genie1",      "weight": 1.0, "batch_ratio": 0.05},
+    {"name": "a1_acone",              "root": "canonical_action/out/interndata_a1_2aligned/a1_acone",       "weight": 1.0, "batch_ratio": 0.01}
+  ],
+  "eval_sources": [
+    {"root": "canonical_action/out/sim2aligned/datasets_libero_90"},
+    {"root": "/path/to"},
+    {"root": "canonical_action/out/egodex2aligned/egodex_part5"}
+  ]
+}

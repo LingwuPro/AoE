@@ -1,0 +1,21 @@
+{
+  "model": "nvidia/Cosmos3-Nano-Policy-DROID",
+  "height": 480,
+  "width": 832,
+  "frames": 81,
+  "steps": 10000,
+  "warmup": 1000,
+  "learning_rate": 2e-05,
+  "batch_size": 1,
+  "accumulation": 1,
+  "pair_chunk": 8,
+  "lambda_match": 1,
+  "lambda_gt": 1,
+  "lambda_roi": 0.1,
+  "seed": 0,
+  "save_every": 1000,
+  "inference_steps": 35,
+  "guidance_scale": 6.0,
+  "revision": "24aa5d14a6cbef19ac6930bd2bf67c9c08e56be0",
+  "fps": 16
+}

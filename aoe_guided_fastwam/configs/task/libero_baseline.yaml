@@ -1,0 +1,12 @@
+# @package _global_
+
+defaults:
+  - libero
+  - _self_
+
+model:
+  auxiliary:
+    lambda_match: 0.0
+    lambda_gt: 0.0
+    lambda_roi: 0.0
+
